@@ -1,0 +1,71 @@
+# Build system metadata
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+# Core project info
+[project]
+name = "techflow-automation"
+version = "0.1.0"
+description = "Automation suite for forms, emails, and invoices with HITL dashboard"
+authors = [{ name = "TechFlow Solutions" }]
+requires-python = ">=3.10"
+readme = "README.md"
+
+# Runtime dependencies
+dependencies = [
+  "pydantic>=1.10,<2.0",
+  "python-dotenv>=1.0.0",
+  "email-validator>=2.0.0",
+  "beautifulsoup4>=4.12.0",
+  "lxml>=4.9.0",
+  "pdfplumber>=0.10.0",
+  "pypdf>=4.0.0",
+  "openpyxl>=3.1.0",
+  "pandas>=2.1.0",
+  "streamlit>=1.30.0",
+  "streamlit-aggrid>=0.3.4",
+  "transformers>=4.35.0",
+  "openai>=1.42.0",
+  "fastapi>=0.110.0",
+  "uvicorn>=0.24.0",
+  # Google Sheets export
+  "gspread>=6.0.0",
+  "google-auth>=2.25.0",
+]
+
+# Optional extras
+[project.optional-dependencies]
+dev = [
+  "pytest>=7.4.0",
+  "pytest-cov>=4.1.0",
+  "ruff>=0.3.0",
+  "mypy>=1.8.0",
+]
+
+# Package discovery (setuptools) - code lives in app/
+[tool.setuptools]
+package-dir = {"" = "app"}
+
+[tool.setuptools.packages.find]
+where = ["app"]
+include = ["techflow_automation*"]
+exclude = ["tests*"]
+
+# Linting configuration
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+# Static typing configuration
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true
+
+# Pytest defaults
+[tool.pytest.ini_options]
+addopts = "-q --disable-warnings --maxfail=1 --junitxml=test_reports/pytest.xml"
+testpaths = ["tests"]
+markers = [
+  "integration: integration tests using real sample data",
+]

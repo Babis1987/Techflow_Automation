@@ -1,0 +1,35 @@
+# Global ignores for the automation_suite project
+
+# Byte-compiled / cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Virtual envs
+venv/
+.venv/
+
+# Environment files / secrets
+.env
+.env.local
+*.env.local
+*.env
+
+# Build artifacts
+*.egg-info/
+dist/
+build/
+
+# OS / tooling noise
+.DS_Store
+
+# Test reports (kept directory, ignore outputs)
+test_reports/*.xml
+
+
+#Sensitive
+credentials/*
